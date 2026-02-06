@@ -1,0 +1,6 @@
+#root {
+  --primary-bg-color: #38bdf8;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #0f172a 0%, #1e293b 40%, #0f172a 100%);
+  padding: 2rem 1rem;
+}
