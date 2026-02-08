@@ -4,6 +4,7 @@ import api from "../../apis/axios";
 import axios from "axios";
 
 interface taskType {
+  _id: string,
     name: string,
     completed: boolean
 }

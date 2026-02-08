@@ -11,6 +11,8 @@ interface taskType {
 }
 
 
+
+
 function ToDo() {
 
     console.log("Todo parent Rendered")
@@ -125,26 +127,26 @@ function ToDo() {
       }
     }
   
-    function completed(task: taskType , index: number){
+    function completed(task: taskType , id: string){
       if(task.completed === false){
         setTasks((prev) => {
   
-        const withoutDeleted = prev.filter((_,i) => i !==index ) 
+        const withoutDeleted = prev.filter((prev) => prev._id !==id ) 
           return (
           [
-            ...withoutDeleted , {name: task.name , completed: true}
+            ...withoutDeleted , {_id: task._id , name: task.name , completed: true}
           ]
           )
         })
       }
       else if(task.completed === true){
         setTasks((prev) => {
-          const withoutDeleted = prev.filter((_,i) => i !==index);
+          const withoutDeleted = prev.filter((prev) => prev._id !==id);
   
           return (
             [
   
-              ...withoutDeleted , {name: task.name , completed: false}
+              ...withoutDeleted , {_id : task._id, name: task.name , completed: false}
             ]
           )
   
@@ -201,18 +203,18 @@ function ToDo() {
           : React.createElement(
               "ul",
               { className: styles.taskList },
-              tasks.map((task , index) => {
+              tasks.map((task ,index) => {
                 return React.createElement(
                   "div",
                   { key: task._id, className: styles.taskItem },
                   task.completed
                     ? React.createElement("del", {
                         className: `${styles.taskText} ${styles.taskTextCompleted}`,
-                        onClick: () => completed(task , index),
+                        onClick: () => completed(task , task._id.toString() ),
                       }, task.name)
                     : React.createElement("li", {
                         className: styles.taskText,
-                        onClick: () => completed(task, index),
+                        onClick: () => completed(task, task._id.toString()),
                       }, task.name),
                   React.createElement(
                     "div",
@@ -237,7 +239,7 @@ function ToDo() {
                         }, "Edit"),
                     React.createElement("button", {
                       className: `${styles.btn} ${styles.btnDelete}`,
-                      onClick: () => deleteTask(task._id),
+                      onClick: () => deleteTask(task._id.toString()),
                     }, "Delete")
                   )
                 );
